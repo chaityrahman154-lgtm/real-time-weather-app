@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Canvas</title>
+  <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFD93D'/%3E%3Cpath d='M32 4v8M32 52v8M4 32h8M52 32h8M11 11l5 5M48 48l5 5M11 53l5-5M48 11l5-5' stroke='%23FFD93D' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scene sunny" id="scene">
+    <div class="sun"></div>
+    <div class="moon"></div>
+    <div class="rain"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="lightning"></div>
+    <div class="landscape"></div>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Weather Canvas</p>
+          <h1>Animated Weather Studio</h1>
+        </div>
+        <form id="search-form" class="search-form">
+          <label for="city-input" class="sr-only">Search city</label>
+          <input id="city-input" name="city" type="search" placeholder="Search city, e.g. Paris" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+      </header>
+
+      <section class="content-grid">
+        <article class="hero-card card">
+          <div class="location-time">
+            <div>
+              <p id="location" class="location-name">Search a city</p>
+              <p id="local-time" class="local-time">Local time</p>
+            </div>
+            <p id="weather-condition" class="weather-condition">Weather condition</p>
+          </div>
+
+          <div class="hero-meta">
+            <div class="temperature-group">
+              <p id="temperature" class="temperature">--°</p>
+              <p id="feels-like" class="feels-like">Feels like --°</p>
+            </div>
+            <div class="current-detail">
+              <p id="weather-description">Clear skies and calm air.</p>
+              <p id="extra-summary">UV index, sunrise, sunset and more will appear here.</p>
+            </div>
+          </div>
+        </article>
+
+        <section class="stats-row" id="stats-row">
+          <article class="stat-card card">
+            <p class="stat-title">Humidity</p>
+            <p id="humidity" class="stat-value">--%</p>
+          </article>
+          <article class="stat-card card">
+            <p class="stat-title">Wind</p>
+            <p id="wind" class="stat-value">-- km/h</p>
+          </article>
+          <article class="stat-card card">
+            <p class="stat-title">UV Index</p>
+            <p id="uv-index" class="stat-value">--</p>
+          </article>
+          <article class="stat-card card">
+            <p class="stat-title">Sunrise / Sunset</p>
+            <p id="sun-times" class="stat-value">-- / --</p>
+          </article>
+          <article class="stat-card card">
+            <p class="stat-title">Pressure</p>
+            <p id="pressure" class="stat-value">-- hPa</p>
+          </article>
+        </section>
+      </section>
+
+      <section class="forecast-panel card">
+        <div class="forecast-header">
+          <h2>5-Day Forecast</h2>
+          <p>Swipe the strip to preview the coming days.</p>
+        </div>
+        <div class="forecast-strip" id="forecast-strip"></div>
+      </section>
+
+      <aside class="history-panel card">
+        <div class="history-top">
+          <h2>Search History</h2>
+          <p>Tap a city to reload it.</p>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </aside>
+
+      <div id="error-message" class="error-message" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
